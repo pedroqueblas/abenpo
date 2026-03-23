@@ -425,8 +425,8 @@ export default async function Home({ searchParams }: PageProps) {
 
         <section id="sobre" className="py-14 sm:py-20">
           <Container>
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-              <div className="lg:col-span-6">
+            <div className="grid gap-10">
+              <div>
                 <SectionTitle
                   kicker="Institucional"
                   title="Sobre a ABENPO"
@@ -543,8 +543,13 @@ export default async function Home({ searchParams }: PageProps) {
                 {benefits.map((benefit) => (
                   <div
                     key={benefit.title}
-                    className="group rounded-3xl border border-zinc-100 bg-white p-6 shadow-sm transition-colors hover:border-emerald-200"
+                    className="group relative overflow-hidden rounded-3xl border border-white/30 bg-white/60 p-6 shadow-sm ring-1 ring-white/40 backdrop-blur transition-all hover:-translate-y-1 hover:shadow-lg hover:ring-emerald-200"
                   >
+                    <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
+                      <div className="absolute -top-24 -right-24 h-56 w-56 rounded-full bg-emerald-300/20 blur-3xl" />
+                      <div className="absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-emerald-400/15 blur-3xl" />
+                    </div>
+                    <div className="relative">
                     <Icon>{benefit.icon}</Icon>
                     <h3 className="mt-5 text-base font-semibold text-zinc-950">
                       {benefit.title}
@@ -554,11 +559,12 @@ export default async function Home({ searchParams }: PageProps) {
                     </p>
                     <a
                       href="#associar"
-                      className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-800 transition-colors hover:text-emerald-900"
+                      className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-900 transition-colors hover:text-emerald-950"
                     >
                       Quero me associar
                       <ArrowRightIcon />
                     </a>
+                    </div>
                   </div>
                 ))}
               </div>
