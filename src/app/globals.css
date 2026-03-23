@@ -19,8 +19,15 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
+  background:
+    linear-gradient(180deg, rgba(6, 95, 70, 0.22) 0%, rgba(16, 185, 129, 0.16) 36%, rgba(255,255,255,0.78) 100%),
+    radial-gradient(1200px 600px at 50% -20%, rgba(6, 95, 70, 0.20) 0%, transparent 70%),
+    radial-gradient(1200px 600px at 50% 120%, rgba(6, 95, 70, 0.16) 0%, transparent 70%);
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
